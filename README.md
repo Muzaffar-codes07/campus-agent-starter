@@ -1,7 +1,8 @@
 # Campus agent starter
 
 You build one agent over eight sessions. This folder holds the setup, some made-up
-college data, and one file for each session with gaps for you to fill.
+college data, and files with gaps for you to fill. The files for each session arrive
+just before it.
 
 ## Set up (once, before Session 1)
 
@@ -47,23 +48,56 @@ it at home. Each time you open a new terminal, run the `cd` and activate lines a
 
 ## In each session
 
-1. **Fill the gaps.** Open the session's file and look for `TODO`. The slides show
-   the code for each one.
-2. **Check it.** `python check.py 1` tests your code for Session 1. It needs no key
-   and no internet. It names the first gap that is wrong and tells you what to look
-   at.
-3. **Run it for real.** Then change it and make it yours.
+1. **Get the new files.** Run `git pull`. If you use the ZIP, download it again and
+   copy only the files you do not have yet.
+2. **Fill the gaps.** Open the file and look for `TODO`. The top of every file says
+   what it does and what your job is. The slides show the code for each gap.
+3. **Check it.** `python check.py 2` tests your code for Session 2. It names the first
+   gap that is wrong and tells you what to look at. `python check.py 2 3` tests only
+   TODO 3. It needs no key and no internet, so run it as often as you like.
+4. **Run it for real.** Then change it and make it yours.
 
-| Session | File |
+| Session | You fill the gaps in | Then run |
+| --- | --- | --- |
+| 1. Agent loop | `loop.py` | `python loop.py` |
+| 2. Tools | `tools.py` | `python tools.py` |
+| 3. Context and memory | `memory.py` | `python memory.py` |
+| 4. Planning graph | `planner/agent.py` | `adk run planner` |
+| 5. MCP and skills | `mcp_server.py`, `assistant/agent.py` | `python mcp_server.py`, then `python mcp_client.py` in a second terminal |
+| 6. Agent team | `team/agent.py` | `adk run team` |
+| 7. Harness | `harness.py` | `python harness.py start` |
+| 8. Evals and guard | `guard.py`, `cases.json` | `python evals.py` |
+
+From Session 6 on, your team's own agent is `my_agent.py`.
+
+## If you fall behind
+
+After each session our finished files appear in the `answers` folder. Read them next to
+yours, or take them:
+
+```
+git pull
+python catch_up.py 2
+```
+
+This puts our Session 2 files in place of yours, so the next session starts with code
+that works. Your own versions are kept in `before_catch_up`.
+
+## Your work and git pull
+
+New sessions only add files, so `git pull` never touches what you have written. To keep
+it that way, start the names of files you add yourself with `own_`, such as
+`own_ideas.py`.
+
+## The other files
+
+| File | What it does |
 | --- | --- |
-| 1. Agent loop | `loop.py` |
-
-Fell behind? After each session the finished file appears in the `answers` folder.
-Compare it with yours, or copy it over yours, so that you start the next session with
-code that works.
-
-New sessions only add files, so `git pull` never touches the work you have done. If
-you use the ZIP, download it again and copy only the new files.
+| `check_setup.py` | Tells you if your laptop is ready |
+| `check.py`, `checks/` | Test your code. Do not edit them |
+| `catch_up.py` | Puts our finished files in place of yours |
+| `campus_data.py` | A made-up timetable and notices. Add your own |
+| `gemini.py` | Sends every request to the model, and tries again if it is busy |
 
 ## Good to know
 

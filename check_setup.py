@@ -1,10 +1,14 @@
 """Checks your laptop:  python check_setup.py
 
-It imports every library the eight sessions need and tries your key once.
+What it does   Looks for Python, the virtual environment, every library that the
+               eight sessions need, and a key that works. It asks the model one
+               small question.
+You are done   When the last line says: You are ready.
 """
 import importlib
 import sys
 
+# What Python calls each library, and what pip calls it.
 LIBRARIES = {"google.genai": "google-genai", "dotenv": "python-dotenv",
              "pydantic": "pydantic", "bs4": "beautifulsoup4",
              "google.adk": "google-adk", "mcp": "mcp", "a2a": "a2a-sdk",
@@ -12,18 +16,23 @@ LIBRARIES = {"google.genai": "google-genai", "dotenv": "python-dotenv",
 
 
 def main():
+    """Run every check and print one line for each. Returns 0 if all is well."""
     ok = True
 
     def line(good, words, fix=""):
+        """Print one result, with the way to fix it when it is bad."""
         nonlocal ok
         ok = ok and good
         print(("  ok   " if good else "  FIX  ") + words
               + ("" if good or not fix else f"\n       {fix}"), flush=True)
 
+    # Python itself, and the virtual environment.
     v = sys.version_info
     line(v >= (3, 11), f"Python {v.major}.{v.minor}", "Install Python 3.11 or newer.")
     line(sys.prefix != sys.base_prefix, "virtual environment is active",
          "Run the activate line in README.md.")
+
+    # The libraries.
     installed = True
     for module, name in LIBRARIES.items():
         try:
@@ -32,6 +41,8 @@ def main():
         except ImportError:
             installed = False
             line(False, f"{name} is missing", "pip install -r requirements.txt")
+
+    # The key: one small request to the model.
     if installed:
         import gemini
         try:

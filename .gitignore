@@ -1,5 +1,15 @@
+# your key and your libraries
 .env
 .venv/
 __pycache__/
 .adk/
+# what your agent writes
+memory.json
+exam_plan.json
+run.json
+run.tmp
+theirs.json
+outbox.txt
 log.txt
+# your work, kept by catch_up.py
+before_catch_up/

@@ -1,8 +1,13 @@
 """Made-up campus data for the labs. Nothing here is a real CVR record.
 
-Real class timetables and room lists need the college's written permission
-first.
+What it holds  NOTICES, the notice board, and TIMETABLE, two sections' classes.
+Change it      Yes. Add notices of your own and ask the agent about them.
+Why made up    Real class timetables and room lists need the college's written
+               permission first.
+Used by        loop.py, and the files of later sessions.
 """
+
+# ---- The notice board. Each notice is a number and one text. ----
 
 NOTICES = [
     {"id": 1, "text": "The library closes at 5 PM on Friday and at 8 PM on "
@@ -19,7 +24,10 @@ NOTICES = [
 ]
 
 
+# ---- The timetable: section, then day, then the classes of that day. ----
+
 def _day(*classes):
+    """Turn ("9:00", "DBMS", "C-2") into {"time":, "subject":, "room":}."""
     return [{"time": t, "subject": s, "room": r} for t, s, r in classes]
 
 
